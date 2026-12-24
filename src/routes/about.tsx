@@ -4,9 +4,8 @@ import { Footer } from "@/components/Footer";
 import { PageHero, SectionEyebrow, SectionTitle } from "@/components/Section";
 import { Tilt } from "@/components/Tilt";
 import { WorldMap } from "@/components/WorldMap";
-import asifImage from "@/assets/CEO.jpeg";
-import zahoorImage from "@/assets/zahoor-ahmed.jpg";
-import asadImage from "@/assets/CFO.jpeg";
+import { useEffect } from "react";
+import { LEADERSHIP } from "@/data/leadership";
 
 import {
   ArrowRight,
@@ -71,31 +70,28 @@ const VALUES = [
   },
 ];
 
-const LEADERS = [
-  {
-    name: "Mr. Zahoor Ahmed",
-    role: "Founder — GST Group",
-    img: zahoorImage,
-    quote:
-      "When I established GST Group in 2000, my vision was to create a company that stands on trust, quality, and integrity. Today, with a strong leadership team and a committed workforce, our values continue to guide us toward greater milestones.",
-  },
-  {
-    name: "Engr. Asif Mehmood",
-    role: "Co-Founder / Chairman",
-    img: asifImage,
-    quote:
-      "It is my privilege to lead a company that has grown from humble beginnings into a trusted name in engineering, construction, and industrial solutions. Our success is built on teamwork, uncompromising quality, and earned trust.",
-  },
-  {
-    name: "Mr. Asad Mehmood",
-    role: "Country CFO",
-    img: asadImage,
-    quote:
-      "Financial strength is the backbone of sustainable growth. My responsibility is to ensure transparency, accountability, and disciplined planning across every project we deliver.",
-  },
-];
-
 function About() {
+  useEffect(() => {
+    const cards = document.querySelectorAll<HTMLElement>("[data-leadership-card]");
+    if (!("IntersectionObserver" in window)) {
+      cards.forEach((card) => card.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const card = entry.target as HTMLElement;
+          card.classList.add("is-visible");
+          observer.unobserve(card);
+        });
+      },
+      { threshold: 0.18 },
+    );
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="min-h-screen">
       <Header />
@@ -173,46 +169,42 @@ function About() {
         </div>
       </section>
 
-      <section className="relative px-3 sm:px-6 lg:px-8 xl:px-10 py-24 overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,color-mix(in_oklab,var(--primary)_14%,transparent),transparent_70%)]" />
-        <div className="relative mx-auto max-w-[1536px] text-center space-y-3 mb-14">
-          <SectionEyebrow>Leadership Desk</SectionEyebrow>
-          <SectionTitle>Message from Management</SectionTitle>
-          <p className="text-sm text-foreground/60 max-w-xl mx-auto">
-            Visionary leadership guiding GST Group toward excellence and impact.
-          </p>
-        </div>
-        <div className="relative mx-auto max-w-[1536px] grid md:grid-cols-3 gap-6">
-          {LEADERS.map((l) => (
-            <Tilt key={l.name} className="group glass rounded-3xl overflow-hidden flex flex-col">
-              <div className="relative h-80 sm:h-96 overflow-hidden">
-                <img
-                  src={l.img}
-                  alt={`${l.name}, ${l.role} at GST Group`}
-                  loading="lazy"
-                  className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                    l.name === "Engr. Asif Mehmood"
-                      ? "object-[center_18%]"
-                      : l.name === "Mr. Zahoor Ahmed"
-                      ? "object-[center_12%]"
-                      : "object-[center_15%]"
-                  }`}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/25 to-transparent pointer-events-none" />
-                <div className="absolute bottom-4 left-5 right-5">
-                  <div className="font-display text-lg text-foreground leading-tight">{l.name}</div>
-                  <div className="text-xs text-primary uppercase tracking-[0.18em] mt-1">
-                    {l.role}
-                  </div>
-                </div>
-              </div>
-              <div className="p-4 pt-4 sm:p-7 sm:pt-6 flex-1 flex flex-col gap-4 border-t border-white/10">
-                <span className="font-display text-4xl leading-none text-primary/40">&ldquo;</span>
-                <p className="text-sm text-foreground/70 leading-relaxed -mt-4">{l.quote}</p>
-                <div className="mt-auto h-px w-16 bg-gradient-to-r from-primary to-transparent" />
-              </div>
-            </Tilt>
-          ))}
+      <section className="leadership-section" aria-labelledby="leadership-heading">
+        <div className="leadership-shell">
+          <h2 id="leadership-heading" className="leadership-heading">Leadership Messages</h2>
+          <div className="leadership-grid">
+            {LEADERSHIP.map((leader, index) => (
+              <article
+                key={leader.title}
+                className="leadership-card"
+                data-leadership-card
+                style={{ transitionDelay: `${index * 120}ms` }}
+              >
+                <figure className="leadership-avatar">
+                  <img
+                    src={leader.image}
+                    alt={leader.alt}
+                    width={leader.imageWidth}
+                    height={leader.imageHeight}
+                    loading="lazy"
+                    style={{
+                      objectPosition: leader.imagePosition,
+                      transform: `scale(${leader.imageScale})`,
+                    }}
+                  />
+                </figure>
+                <blockquote className="leadership-message">
+                  {leader.message.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </blockquote>
+                <figcaption className="leadership-caption">
+                  <strong>{leader.name}</strong>
+                  <span>{leader.title}</span>
+                </figcaption>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

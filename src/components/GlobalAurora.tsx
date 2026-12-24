@@ -299,9 +299,7 @@ export function GlobalAurora() {
 
         gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, 4);
 
-        if (!prefersReducedMotion) {
-          animId = requestAnimationFrame(render);
-        }
+        animId = requestAnimationFrame(render);
       };
 
       animId = requestAnimationFrame(render);
@@ -421,9 +419,7 @@ export function GlobalAurora() {
         ctx.fill();
         ctx.restore();
 
-        if (!prefersReducedMotion) {
-          animId = requestAnimationFrame(render2D);
-        }
+        animId = requestAnimationFrame(render2D);
       };
 
       animId = requestAnimationFrame(render2D);

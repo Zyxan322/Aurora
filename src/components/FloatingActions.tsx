@@ -9,10 +9,19 @@ const QuoteDialog = lazy(() =>
   import("@/components/QuoteDialog").then((m) => ({ default: m.QuoteDialog })),
 );
 
+function XSocialIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M18.244 2H21.5l-7.11 8.123L22.808 22h-6.545l-5.126-6.701L5.31 22H2.055l7.6-8.69L1.88 2h6.71l4.634 6.128L18.244 2Zm-1.142 17.8h1.803L7.82 4.1H5.886l11.216 15.7Z" />
+    </svg>
+  );
+}
+
 const SOCIALS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/gstsaudi", Icon: Linkedin },
   { label: "Facebook", href: "https://www.facebook.com/gstsaudi", Icon: Facebook },
   { label: "Instagram", href: "https://www.instagram.com/gstsaudi", Icon: Instagram },
+  { label: "X", href: "https://x.com/gstinternationl", Icon: XSocialIcon },
 ] as const;
 
 export function FloatingActions() {

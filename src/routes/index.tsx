@@ -16,9 +16,8 @@ import {
   CheckCircle2,
   Star,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import logoFull from "@/assets/gst-logo.png";
-import businessBayImage from "@/assets/images.jfif?url";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProjectIllustration } from "@/components/ProjectIllustration";
@@ -27,6 +26,14 @@ import kafdImage from "@/assets/iking abdullah.jfif?url";
 import neomImage from "@/assets/NEOM, Saudi Arabia.jpg?url";
 import redSeaImage from "@/assets/Red Sea, Saudi Arabia.jfif?url";
 import businessBayProjectImage from "@/assets/Business Bay Tower Façade.jfif?url";
+import depaProjectImage from "@/assets/ongoing-projects/01-depa-red-sea.webp?url";
+import apsalProjectImage from "@/assets/ongoing-projects/03-apsal-paul.webp?url";
+import adexProjectImage from "@/assets/ongoing-projects/04-adex.webp?url";
+import alghanimProjectImage from "@/assets/ongoing-projects/05-alghanim.webp?url";
+import ahmadiahProjectImage from "@/assets/ongoing-projects/06-ahmadiah.webp?url";
+import riyadhVillasProjectImage from "@/assets/ongoing-projects/07-riyadh-villas.webp?url";
+import shapoorjiProjectImage from "@/assets/ongoing-projects/08-shapoorji.webp?url";
+import bfgProjectImage from "@/assets/ongoing-projects/09-bfg.webp?url";
 import { SectionEyebrow, SectionTitle } from "@/components/Section";
 import { Tilt } from "@/components/Tilt";
 import { SERVICES } from "@/data/services";
@@ -58,49 +65,6 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const PROJECTS = [
-  {
-    name: "King Abdullah Financial District",
-    loc: "Riyadh, KSA",
-    scope: "Glass balustrades, aluminum systems, metal works",
-    img: kafdImage,
-  },
-  {
-    name: "NEOM",
-    loc: "NEOM, KSA",
-    scope: "Steel structures, staircases, infrastructure",
-    img: neomImage,
-  },
-  {
-    name: "Red Sea Development",
-    loc: "Red Sea, KSA",
-    scope: "Steel structures, façades, finishing",
-    img: redSeaImage,
-  },
-  {
-    name: "Business Bay Towers",
-    loc: "Dubai, UAE",
-    scope: "Curtain walls, aluminum façades, fitout",
-    img: businessBayProjectImage,
-  },
-];
-
-const DUBAI_GALLERY = [
-  {
-    img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=80",
-    label: "Downtown Dubai",
-  },
-  {
-    img: "https://images.unsplash.com/photo-1526495124232-a04e1849168c?w=1200&q=80",
-    label: "Dubai Marina",
-  },
-  {
-    img: "https://images.unsplash.com/photo-1518684079-3c830dcef090?w=1200&q=80",
-    label: "Sheikh Zayed Road",
-  },
-  { img: businessBayImage, label: "Business Bay" },
-];
-
 const CLIENTS = [
   "Depa Arabia",
   "Red Sea Global",
@@ -120,16 +84,120 @@ const CLIENTS = [
   "Unibeton",
 ];
 
+const ONGOING_PROJECTS = [
+  {
+    number: "01",
+    name: "Depa Arabia Contracting Co.",
+    location: "Red Sea, Amaala & Shura Villa",
+    img: depaProjectImage,
+    services: [
+      "Design, Supply & Installation of Heavy Steel Structure Works.",
+      "Fabrication, Supply & Installation of Mock Up Structure @ HC1, HC2 & HE1.",
+      "Infrastructure & Road Works, including Asphalt, Paver & Curb Stone Works, along with Plaster & Gypsum Works.",
+      "Fabrication, Supply & Installation of Glass Partitions, Doors, Balustrades, Railings, Aluminum Structures & Façade Works.",
+    ],
+  },
+  {
+    number: "02",
+    name: "Red Sea Global & Coastal Contracting Co.",
+    location: "Red Sea Project",
+    img: redSeaImage,
+    services: [
+      "Design, Supply & Installation of Heavy Steel Structure Works.",
+      "Infrastructure & Road Works including Asphalt, Paver & Curb Stone Works.",
+      "Fabrication, Supply & Installation of Glass Partitions, Doors, Balustrades & Railing Works.",
+      "Design, Fabrication, Supply & Installation of Marble Framing Structure.",
+      "Fabrication, Supply & Installation of Stainless Steel & Metal Trims, Secondary Steel Support Structures, Hydraulic Lifting Access Doors, Brass-Coated Gates, and Handrails.",
+    ],
+  },
+  {
+    number: "03",
+    name: "Apsal Paul Contracting Company",
+    location: "Riyad Bank, DNEC & SPPC",
+    img: apsalProjectImage,
+    services: [
+      "Fabrication, Supply & Installation of Steel Structure @ Al Ula.",
+      "Infrastructure & Road Works including Asphalt, Paver & Curb Stone Works.",
+      "Fabrication, Supply & Installation of Glass Balustrade, Steel Structure & Structural Staircase @ Riyad Bank.",
+      "Fabrication, Supply & Installation of Metal + Glass Works @ DNEC HQ.",
+      "Fabrication, Supply & Installation of Glass Balustrade, Steel Structure, Structural Staircase & Metal + Glass Works @ SPPC HQ.",
+    ],
+  },
+  {
+    number: "04",
+    name: "Adex Contracting, Maintenance, and Operation",
+    img: adexProjectImage,
+    services: [
+      "Supply & Installation of Canopies, Skylights, Aluminum Frameworks, Glass Doors & Window Systems.",
+      "Supply and installation of structural glazing and decorative glass works.",
+      "Supply and installation of stainless steel and mild steel fabrication.",
+    ],
+  },
+  {
+    number: "05",
+    name: "Alghanim International",
+    img: alghanimProjectImage,
+    services: [
+      "Supply and installation of steel structures, platforms, supports and framing.",
+      "Supply and installation of glass doors and window systems.",
+      "Supply and installation of structural glazing and decorative glass works.",
+      "Fabrication & Supply Steel Stiffener Columns and beams for masonry works.",
+      "Fabrication and Supply of Protection Deck Platform.",
+      "Fabrication and Supply of Working Deck Platform.",
+    ],
+  },
+  {
+    number: "06",
+    name: "Ahmadiah Contracting & Trading Company",
+    img: ahmadiahProjectImage,
+    services: [
+      "Supply and installation of steel structures, platforms, supports and framing.",
+      "Supply and installation of glass doors and window systems.",
+      "Supply and installation of structural glazing and decorative glass works.",
+    ],
+  },
+  {
+    number: "07",
+    name: "Riyadh Villas Contracting Company",
+    img: riyadhVillasProjectImage,
+    services: [
+      "Fabrication, Supply & Installation of Steel HandRailing Works.",
+    ],
+  },
+  {
+    number: "08",
+    name: "Shapoorji Pallonji Mideast L.L.C",
+    location: "Dubai & KSA Projects",
+    img: shapoorjiProjectImage,
+    services: [
+      "Fabrication, Supply & Installation of Secondary Steel Works.",
+      "Fabrication, Supply & Installation of Car Parking Shed.",
+      "Fabrication, Supply & Installation of Cement Board Secondary Steel Supports.",
+      "Fabrication, Supply & Installation of Steel Structure at Palm Jebel Ali Dubai.",
+      "Design, Fabrication, Supply & Installation of Stainless Steel Garage Door Supports.",
+    ],
+  },
+  {
+    number: "09",
+    name: "BFG International",
+    location: "Bahrain Project",
+    img: bfgProjectImage,
+    services: [
+      "Fabrication & Supply of Brackets for GRC Panels.",
+      "Fabrication & Supply of HDG Mild Steel Outer and Inner Flanges.",
+      "Fabrication & Supply of SS304 Stainless Steel Round Plates.",
+    ],
+  },
+];
+
 function Home() {
   return (
     <div className="min-h-screen relative">
       <Header />
       <Hero />
-      <StatsStrip />
-      <DubaiSpotlight />
+      <Projects />
       <ITServices />
       <Services />
-      <Projects />
       <Industries />
       <Process />
       <WhyUs />
@@ -257,10 +325,11 @@ function Hero() {
           <Tilt
             max={14}
             lift={14}
+            glare={false}
             className="rounded-full"
             style={{ transform: "translate3d(var(--hero-hub-x, 0px),var(--hero-hub-y, 0px),0)" }}
           >
-            <div className="relative w-[200px] h-[200px] sm:w-[215px] sm:h-[215px] rounded-full glass shine-sweep flex items-center justify-center overflow-hidden">
+            <div className="relative w-[200px] h-[200px] sm:w-[215px] sm:h-[215px] rounded-full glass flex items-center justify-center overflow-hidden">
               <img
                 src={logoFull}
                 alt="GST Group"
@@ -271,7 +340,7 @@ function Hero() {
             </div>
           </Tilt>
 
-          <Tilt max={10} lift={6} className="mt-6 rounded-full">
+          <Tilt max={10} lift={6} glare={false} className="mt-6 rounded-full">
             <h1 className="inline-flex rounded-full glass px-5 py-2 text-xs font-medium uppercase tracking-[0.22em] text-white/85">
               <span className="sr-only">
                 GST Group — Engineering &amp; Construction Powerhouse ·{" "}
@@ -282,11 +351,11 @@ function Hero() {
         </div>
 
         {/* Subsidiary grid */}
-        <div className="mt-8 sm:mt-10 grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
+        <div className="hero-company-grid mt-8 sm:mt-10 grid items-stretch">
           {COMPANIES.slice(0, 4).map((c, i) => (
-            <Tilt key={c.name} max={12} lift={14} className="h-full">
+            <Tilt key={c.name} max={12} lift={14} glare={false} className="h-full">
               <div
-                className="group relative h-full min-h-[172px] rounded-2xl glass shine-sweep p-5 flex flex-col animate-rise"
+                className="hero-company-card group relative h-full rounded-2xl glass p-5 flex flex-col animate-rise"
                 style={{ animationDelay: `${i * 60}ms` }}
               >
                 <span className="absolute top-4 right-4 w-7 h-7 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-foreground/70 group-hover:text-white transition tilt-layer-sm">
@@ -310,11 +379,11 @@ function Hero() {
           ))}
         </div>
 
-        <div className="mt-4 sm:mt-5 grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
+        <div className="hero-company-grid mt-4 sm:mt-5 grid items-stretch">
           {COMPANIES.slice(4).map((c, i) => (
-            <Tilt key={c.name} max={12} lift={14} className="h-full">
+            <Tilt key={c.name} max={12} lift={14} glare={false} className="h-full">
               <div
-                className="group relative h-full min-h-[172px] rounded-2xl glass shine-sweep p-5 flex flex-col animate-rise"
+                className="hero-company-card group relative h-full rounded-2xl glass p-5 flex flex-col animate-rise"
                 style={{ animationDelay: `${(i + 4) * 60}ms` }}
               >
                 <span className="absolute top-4 right-4 w-7 h-7 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-foreground/70 group-hover:text-white transition tilt-layer-sm">
@@ -351,6 +420,27 @@ function Hero() {
           </Link>
         </div>
 
+        <div className="hero-stats-grid mt-7 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {[
+            { value: STATS.projects, label: "Projects Delivered" },
+            { value: STATS.offices, label: "Global Offices" },
+            { value: STATS.professionals, label: "Skilled Professionals" },
+            { value: STATS.years, label: "Years of Excellence" },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="hero-stat-card glass-strong rounded-2xl px-3 py-3 sm:px-5 sm:py-4 text-center"
+            >
+              <div className="font-display text-2xl sm:text-3xl text-metallic leading-none tilt-layer">
+                {item.value}
+              </div>
+              <div className="mt-2 text-[10px] sm:text-xs uppercase tracking-[0.16em] text-foreground/60">
+                {item.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs text-foreground/55">
           {[
             { Icon: Award, label: "ISO 9001 · 14001 · 45001" },
@@ -363,99 +453,6 @@ function Hero() {
             >
               <Icon className="w-4 h-4 text-primary" /> {label}
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function StatsStrip() {
-  const items = [
-    { v: STATS.projects, l: "Projects Delivered" },
-    { v: STATS.offices, l: "Global Offices" },
-    { v: STATS.professionals, l: "Skilled Professionals" },
-    { v: STATS.years, l: "Years of Excellence" },
-  ];
-  return (
-    <section className="relative -mt-8 px-3 sm:px-6 lg:px-8 xl:px-10 z-10">
-      <div className="mx-auto max-w-[1536px] grid grid-cols-2 md:grid-cols-4 gap-4">
-        {items.map((it) => (
-          <Tilt key={it.l} max={8} lift={6} className="glass-strong rounded-3xl">
-            <div className="p-5 sm:p-8 text-center">
-              <div className="font-display text-4xl lg:text-5xl text-metallic tilt-layer">
-                {it.v}
-              </div>
-              <div className="mt-2 text-xs uppercase tracking-[0.2em] text-foreground/60">
-                {it.l}
-              </div>
-            </div>
-          </Tilt>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function DubaiSpotlight() {
-  return (
-    <section className="relative py-24 sm:py-32 px-3 sm:px-6 lg:px-8 xl:px-10 overflow-hidden">
-      <div className="mx-auto max-w-[1536px] relative grid lg:grid-cols-12 gap-12 items-center">
-        <div className="lg:col-span-5 space-y-6">
-          <SectionEyebrow>Now in Dubai</SectionEyebrow>
-          <SectionTitle>
-            New chapter.
-            <br />
-            New skyline.
-          </SectionTitle>
-          <p className="text-foreground/70">
-            GST Group has officially opened its Dubai operation — bringing our façade, glazing,
-            metal fabrication, fitout and MEP capability to the UAE market. Same engineering
-            discipline, same ISO-certified processes, now delivered from the heart of Business Bay.
-          </p>
-          <ul className="space-y-3">
-            {[
-              "Curtain walls & structural glazing for UAE towers",
-              "Turnkey commercial & hospitality fitouts",
-              "MEP, fire fighting & HVAC packages",
-              "Local UAE workforce backed by our Riyadh fabrication hub",
-            ].map((x) => (
-              <li key={x} className="flex items-start gap-3 text-sm text-foreground/75">
-                <CheckCircle2 className="w-4 h-4 text-primary mt-0.5 shrink-0" /> {x}
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Link to="/contact" className="btn-glass cta-button">
-              <span>Talk to the Dubai team</span> <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-
-        <div className="lg:col-span-7 grid grid-cols-2 gap-4">
-          {DUBAI_GALLERY.map((g, i) => (
-            <Tilt
-              key={g.label}
-              max={12}
-              className={`rounded-2xl glass overflow-hidden ${i % 2 ? "mt-8" : ""}`}
-            >
-              <div className="relative aspect-[4/5]">
-                <ResponsiveImage
-                  src={g.img}
-                  alt={`${g.label}, Dubai`}
-                  loading="lazy"
-                  sizes="(min-width: 1024px) 29vw, 50vw"
-                  className="w-full h-full object-cover opacity-80 hover:opacity-100 transition duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent" />
-                <div className="absolute bottom-4 left-4 tilt-layer">
-                  <div className="text-xs uppercase tracking-[0.25em] text-primary">
-                    Dubai · UAE
-                  </div>
-                  <div className="font-display text-white">{g.label}</div>
-                </div>
-              </div>
-            </Tilt>
           ))}
         </div>
       </div>
@@ -521,59 +518,116 @@ function Services() {
 }
 
 function Projects() {
+  const dragRef = useRef<HTMLDivElement>(null);
+  const dragStartRef = useRef(0);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    dragStartRef.current = event.clientX;
+    setIsDragging(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!isDragging || !dragRef.current) return;
+    const distance = Math.max(-window.innerWidth * 0.35, Math.min(window.innerWidth * 0.35, event.clientX - dragStartRef.current));
+    dragRef.current.style.transition = "none";
+    dragRef.current.style.transform = `translate3d(${distance}px, 0, 0)`;
+  };
+
+  const finishPointerDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    if (dragRef.current) {
+      dragRef.current.style.transition = "transform 420ms var(--transition-glass)";
+      dragRef.current.style.transform = "translate3d(0, 0, 0)";
+    }
+    setIsDragging(false);
+  };
+
+  const ProjectCard = ({ project, copy = false }: { project: (typeof ONGOING_PROJECTS)[number]; copy?: boolean }) => (
+    <article
+      className="ongoing-project-card group"
+      aria-hidden={copy || undefined}
+    >
+      <div className="ongoing-project-card__media">
+        {project.img ? (
+          <ResponsiveImage
+            src={project.img}
+            alt=""
+            loading="lazy"
+            sizes="(min-width: 1280px) 390px, (min-width: 768px) 350px, 300px"
+            className="ongoing-project-card__image"
+          />
+        ) : (
+          <ProjectIllustration />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080a0f]/85 via-transparent to-transparent" />
+        <div className="absolute left-4 top-4 flex items-center gap-2">
+          <span className="ongoing-project-card__number">{project.number}</span>
+        </div>
+      </div>
+      <div className="ongoing-project-card__body">
+        {project.location && (
+          <div className="ongoing-project-card__location">
+            <MapPin className="h-3 w-3" />
+            <span>{project.location}</span>
+          </div>
+        )}
+        <h3>{project.name}</h3>
+        <div className="ongoing-project-card__divider" />
+        <div className="ongoing-project-card__services" tabIndex={copy ? -1 : 0}>
+          {project.services.map((service) => (
+            <div key={service}>
+              <CheckCircle2 aria-hidden="true" />
+              <span>{service}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+
   return (
     <section className="relative py-24 sm:py-32 px-3 sm:px-6 lg:px-8 xl:px-10 overflow-hidden">
       <div className="mx-auto max-w-[1536px] relative">
         <div className="text-center space-y-3 mb-14">
           <SectionEyebrow>Our Portfolio</SectionEyebrow>
-          <SectionTitle>Completed Projects</SectionTitle>
+          <SectionTitle>Ongoing Projects</SectionTitle>
           <p className="text-foreground/70 max-w-2xl mx-auto">
-            From Red Sea Global to SABIC Jubail and now Business Bay — 25+ years of executing
-            complex projects on time with superior quality.
+            At GST International, we continue to expand our portfolio with several key projects currently under execution across the Kingdom. Each ongoing project reflects our dedication to quality, innovation, and timely delivery, combining strong engineering expertise with on-site precision. With every milestone, we move closer to shaping sustainable and high-performing developments for our valued clients.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {PROJECTS.map((p) => (
-            <Tilt key={p.name} className="rounded-2xl glass overflow-hidden">
-              <article className="group relative h-full">
-                <div className="aspect-[4/5] overflow-hidden">
-                  {p.img ? (
-                    <ResponsiveImage
-                      src={p.img}
-                      alt={`${p.name} project`}
-                      loading="lazy"
-                      sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-                      className="w-full h-full object-cover opacity-80 group-hover:scale-110 group-hover:opacity-100 transition-all duration-700"
-                    />
-                  ) : (
-                    <ProjectIllustration />
-                  )}
-                  <div className="absolute inset-0 img-scrim" />
-                </div>
-                <div className="on-dark absolute inset-0 p-5 flex flex-col justify-end tilt-layer">
-                  <div className="text-xs uppercase tracking-[0.25em] text-primary">{p.loc}</div>
-                  <h3 className="font-display text-lg text-white mt-1">{p.name}</h3>
-                  <p className="text-xs text-foreground/70 mt-2 line-clamp-2">{p.scope}</p>
-                  <div className="mt-3 flex justify-end">
-                    <Link
-                      to="/services"
-                      aria-label={`Details for ${p.name}`}
-                      className="text-xs text-white/90 font-medium hover:text-white border-b-2 border-primary pb-1"
-                    >
-                      Details
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            </Tilt>
-          ))}
-        </div>
-
-        <div className="flex justify-center mt-10">
-          <Link to="/portfolio" className="btn-glass">
-            <span>See All Projects</span> <ArrowRight className="w-4 h-4" />
-          </Link>
+        <div
+          className="ongoing-marquee"
+          role="region"
+          aria-label="Ongoing projects"
+        >
+          <div
+            ref={dragRef}
+            className={`ongoing-drag${isDragging ? " is-dragging" : ""}`}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={finishPointerDrag}
+            onPointerCancel={finishPointerDrag}
+          >
+            <div className="ongoing-track">
+              <div className="ongoing-track__group">
+                {ONGOING_PROJECTS.map((project) => (
+                  <ProjectCard key={`original-${project.number}`} project={project} />
+                ))}
+              </div>
+              <div className="ongoing-track__group" aria-hidden="true">
+                {ONGOING_PROJECTS.map((project) => (
+                  <ProjectCard key={`copy-${project.number}`} project={project} copy />
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
